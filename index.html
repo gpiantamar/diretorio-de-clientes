@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diretório de Clientes</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>Diretório de Clientes</h1>
+      <p>Busque clientes por nome, usuário, email, telefone, cidade ou empresa.</p>
+    </div>
+    <button class="load-btn" onclick="fetchUsers()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 4v5h5M20 20v-5h-5M20 9a8 8 0 00-14.9-3M4 15a8 8 0 0014.9 3"/>
+      </svg>
+      Carregar Clientes
+    </button>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="M21 21l-4.35-4.35"/>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Buscar cliente..." disabled>
+      <button id="clearBtn" onclick="clearSearch()">&times;</button>
+    </div>
+    <div class="filter-chips" id="filterChips">
+      <span class="chip active" data-field="all">Tudo</span>
+      <span class="chip" data-field="name">Nome</span>
+      <span class="chip" data-field="email">Email</span>
+      <span class="chip" data-field="phone">Telefone</span>
+      <span class="chip" data-field="city">Cidade</span>
+      <span class="chip" data-field="company">Empresa</span>
+    </div>
+  </div>
+
+  <p id="status">Clique em "Carregar Clientes" para começar.</p>
+
+  <div id="usersList" class="users-list"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
